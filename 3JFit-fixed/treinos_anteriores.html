@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Treinos Anteriores — 3JFit</title>
+  <link rel="stylesheet" href="design.css">
+</head>
+<body>
+  <header class="topo">
+    <span class="logo">3JFit</span>
+    <span class="topo-title">Treinos Anteriores</span>
+    <button class="btn-back" id="voltar">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Voltar
+    </button>
+  </header>
+
+  <main class="page-container">
+    <div id="status" class="status-msg info" style="display:none"></div>
+    <div id="listaTreinos"></div>
+  </main>
+
+  <!-- Modal Editar Treino -->
+  <div id="modalEditar" class="modal-overlay">
+    <div class="modal-box" style="max-width:720px">
+      <div class="modal-header">
+        <h2>Editar Treino</h2>
+        <button class="modal-close" id="fecharModal" aria-label="Fechar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="formEditar">
+        <input type="hidden" id="edit_id_treino">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+          <div class="form-group" style="flex:0 0 170px;margin:0">
+            <label>Data</label>
+            <input type="date" id="edit_data_treino" required>
+          </div>
+          <div class="form-group" style="flex:1;min-width:160px;margin:0">
+            <label>Observações gerais</label>
+            <input type="text" id="edit_observacoes_gerais" placeholder="Opcional...">
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:6px">
+          <span style="font-size:.8rem;font-weight:700;color:var(--text)">Exercícios</span>
+          <span style="font-size:.72rem;color:var(--text-muted)">Segure o ícone para reordenar</span>
+        </div>
+
+        <div id="edit_exercicios_container"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-muted" id="cancelarEditar">Cancelar</button>
+          <button type="submit" class="btn btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Salvar alterações
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="treinos_anteriores.js"></script>
+</body>
+</html>

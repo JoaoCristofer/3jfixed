@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Novo Treino — 3JFit</title>
+  <link rel="stylesheet" href="design.css">
+</head>
+<body>
+  <header class="topo">
+    <span class="logo">3JFit</span>
+    <span class="topo-title">Novo Treino</span>
+    <button class="btn-back" id="btnCancelar">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Voltar
+    </button>
+  </header>
+
+  <main class="page-container">
+    <!-- meta do treino -->
+    <div class="card" style="margin-bottom:12px">
+      <div class="form-group">
+        <label>Aluno</label>
+        <div id="alunoNomeDisplay" style="font-weight:600;font-size:.95rem;padding:4px 0;color:var(--text)">—</div>
+      </div>
+      <div class="form-group">
+        <label for="dataTreino">Data do treino</label>
+        <input type="date" id="dataTreino">
+      </div>
+      <div class="form-group" style="margin-bottom:0">
+        <label for="observacoesGerais">Observações gerais <span style="font-weight:400;text-transform:none;font-size:.72rem">(opcional)</span></label>
+        <textarea id="observacoesGerais" placeholder="Ex: foco em resistência hoje" rows="2"></textarea>
+      </div>
+    </div>
+
+    <!-- exercícios -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px">
+      <span style="font-size:.88rem;font-weight:700;color:var(--text)">Exercícios</span>
+      <button class="btn btn-success btn-sm" id="btnAddEx">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Adicionar exercício
+      </button>
+    </div>
+
+    <div id="exerciciosWrapper"></div>
+
+    <div id="statusMsg" class="status-msg" style="display:none;margin-top:8px"></div>
+
+    <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+      <button class="btn btn-primary" id="btnSalvar" style="flex:1;min-width:140px">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Salvar treino
+      </button>
+      <button class="btn btn-muted" id="btnCancelar2">Cancelar</button>
+    </div>
+  </main>
+
+  <script type="module" src="novo_treino.js"></script>
+</body>
+</html>
